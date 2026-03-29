@@ -1,0 +1,104 @@
+<form  #ticketForm="ngForm" (ngSubmit)="submit(ticketForm)" novalidate>
+
+    <h2>{{ isEdit ? 'Update Ticket' : 'Create Ticket' }}</h2>
+
+    <label>
+        @if (ticketForm.controls['title']?.untouched || ticketForm.controls['title']?.invalid) {
+            <span class="required">*</span>
+        }
+        Title
+    </label>
+
+    <input type="text" name="title" [(ngModel)]="ticket.title" required minlength="3" maxlength="50">
+
+    @if (ticketForm.submitted && ticketForm.controls['title']?.invalid) {
+        <div>
+            Title must be 3 - 50 characters
+        </div>
+    }
+
+    <label>
+        @if (ticketForm.controls['priority']?.untouched || ticketForm.controls['priority']?.invalid) {
+            <span class="required">*</span>
+        }
+        Priority
+    </label>
+
+    @if (ticketForm.submitted && ticketForm.controls['priority']?.invalid) {
+        <div>
+            Priority is required
+        </div>
+    }
+    
+    <select name="priority" [(ngModel)]="ticket.priority" required>
+        <option value="">Select</option>
+        <option value="LOW">Low</option>
+        <option value="MEDIUM">Medium</option>
+        <option value="HIGH">High</option>
+    </select>
+
+    <label>
+        @if (ticketForm.controls['status']?.untouched || ticketForm.controls['status']?.invalid) {
+            <span class="required">*</span>
+        }
+        Status
+    </label>
+    
+    @if (ticketForm.submitted && ticketForm.controls['status']?.invalid) {
+        <div>
+            Status is required
+        </div>
+    }
+
+    <select name="status" [(ngModel)]="ticket.status" required>
+        <option value="">Select</option>
+        <option value="OPEN">Open</option>
+        <option value="IN_PROGRESS">In Progress</option>
+        <option value="CLOSED">Closed</option>
+    </select>
+
+    <label>
+        @if (ticketForm.controls['description']?.untouched || ticketForm.controls['description']?.invalid) {
+            <span class="required">*</span>
+        }
+        Description
+    </label>
+    
+    <textarea name="description" [(ngModel)]="ticket.description" required minlength="20" maxlength="60"></textarea>
+
+    @if (ticketForm.submitted && ticketForm.controls['description']?.invalid) {
+        <div>
+            Description must be 20 - 60 characters
+        </div>
+    }
+
+    <label>
+        @if (ticketForm.controls['emailId']?.untouched || ticketForm.controls['emailId']?.invalid) {
+            <span class="required">*</span>
+        }
+        Email
+    </label>
+    <input type="email" name="emailId" [(ngModel)]="ticket.emailId" required email>
+
+    @if (ticketForm.submitted && ticketForm.controls['emailId']?.invalid) {
+        <div>
+            Enter valid email
+        </div>
+    }
+
+
+    <button type="submit" class="createEdit">
+        {{ isEdit ? 'Update' : 'Create' }}
+    </button>
+
+    @if (!isEdit) {
+        <button type="button" class="reset" (click)="resetForm(ticketForm)">
+            Reset
+        </button>
+    }
+
+    <button type="button" class="cancel" (click)="cancel()">
+        Cancel
+    </button>
+
+</form>

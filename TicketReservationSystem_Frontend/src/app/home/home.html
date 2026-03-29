@@ -1,0 +1,31 @@
+<div class="home-container">
+  <h1>Welcome to the Ticket Reservation System</h1>
+
+  <p>
+    This application allows you to create, manage, and track support tickets efficiently.
+    Use the navigation menu above to access different sections of the system.
+  </p>
+
+  <div class="card-section">
+
+    <!-- View Tickets: available to ALL authenticated users -->
+    <div class="card-info" routerLink="/ticket">
+      <h3>🎟️ View Tickets</h3>
+      <p>View all tickets and manage their status and priority.</p>
+    </div>
+
+    <!-- Create Ticket: ADMIN only -->
+    @if (authService.isAdmin()) {
+      <div class="card-info" routerLink="/ticket/create">
+        <h3>➕ Create Ticket</h3>
+        <p>Create a new ticket with issue details.</p>
+      </div>
+    }
+
+  </div>
+
+  @if (!authService.isAdmin()) {
+    <p class="info-note">ℹ️ You are logged in as <strong>USER</strong>. Only Admins can create or modify tickets.</p>
+  }
+
+</div>

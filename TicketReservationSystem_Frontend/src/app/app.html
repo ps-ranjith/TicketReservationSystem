@@ -1,0 +1,24 @@
+<!-- Only show header + nav when NOT on the login page -->
+@if (!isLoginPage) {
+  <h1>Ticket Reservation System</h1>
+  <hr>
+
+  <nav>
+    <a routerLink="/">Home</a> |
+    <a routerLink="/ticket">Tickets</a>
+
+    @if (authService.isLoggedIn()) {
+      <div class="nav-right">
+        <span class="user-info">
+          👤 {{ authService.getUsername() }}
+          <span class="role-badge" [class.admin-badge]="authService.isAdmin()">
+            {{ authService.isAdmin() ? 'ADMIN' : 'USER' }}
+          </span>
+        </span>
+        <button class="logout-btn" (click)="logout()">Logout</button>
+      </div>
+    }
+  </nav>
+}
+
+<router-outlet></router-outlet>

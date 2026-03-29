@@ -1,0 +1,124 @@
+<div class="container">
+    <h1>Ticket Management</h1>
+
+    <div class="upperContainer">
+
+        <div class="leftControls">
+
+            <div class="controlGroup">
+
+                <label for="ticketStatus">Filter by Status :</label>
+                <select id="ticketStatus" [(ngModel)]="selectedStatus" (change)="onStatusChange()">
+                    <option value="ALL">All Tickets</option>
+                    <option value="OPEN">Open Tickets</option>
+                    <option value="IN_PROGRESS">In Progress Tickets</option>
+                    <option value="CLOSED">Closed Tickets</option>
+                </select>
+
+                <label for="ticketPriority">Filter by Priority :</label>
+                <select id="ticketPriority" [(ngModel)]="selectedPriority" (change)="onPriorityChange()">
+                    <option value="ALL">All Tickets</option>
+                    <option value="LOW">Low</option>
+                    <option value="MEDIUM">Medium</option>
+                    <option value="HIGH">High</option>
+                </select>
+
+            </div>
+
+            <div class="inputContainer">
+                <form class="inputControl" (ngSubmit)="searchByTitle()">
+                    <label for="ticketTitle">Wildcard Title Search :</label>
+                    <input id="ticketTitle" type="text" [(ngModel)]="searchTitle" name="ticketTitle">
+                    <button type="submit">Search</button>
+                </form>
+
+                <form class="inputControl" (ngSubmit)="submitSearch(ticketSearchForm)" #ticketSearchForm="ngForm">
+                    <label for="ticketSearch">Search By ID :</label>
+                    <input id="ticketSearch" type="number" [(ngModel)]="ticketId" name="ticketId">
+                    <button type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ✅ Create button: ADMIN only -->
+        @if (isAdmin) {
+            <div class="rightContainer">
+                <button class="createBtn" (click)="openCreateForm()">Create Ticket (+)</button>
+            </div>
+        }
+
+    </div>
+
+    @if (errorMessage) {
+        <p class="error">{{ errorMessage }}</p>
+    }
+
+    @if (successMessage) {
+        <p class="success">{{ successMessage }}</p>
+    }
+
+    @if (tickets.length > 0) {
+        <table>
+            <thead>
+                <tr>
+                    <th (click)="sortBy('id')">
+                        Ticket Number
+                        @if (sortColumn === '') { <span> ▼ </span> }
+                        @if (sortColumn === 'id') { <span>{{ sortDirection === 'asc' ? '[Ascending]' : '[Descending]' }}</span> }
+                    </th>
+
+                    <th (click)="sortBy('title')">
+                        Title
+                        @if (sortColumn === '') { <span> ▼ </span> }
+                        @if (sortColumn === 'title') { <span>{{ sortDirection === 'asc' ? '[Ascending]' : '[Descending]' }}</span> }
+                    </th>
+
+                    <th (click)="sortBy('priority')">
+                        Priority
+                        @if (sortColumn === '') { <span> ▼ </span> }
+                        @if (sortColumn === 'priority') { <span>{{ sortDirection === 'asc' ? '[Ascending]' : '[Descending]' }}</span> }
+                    </th>
+
+                    <th (click)="sortBy('status')">
+                        Status
+                        @if (sortColumn === '') { <span> ▼ </span> }
+                        @if (sortColumn === 'status') { <span>{{ sortDirection === 'asc' ? '[Ascending]' : '[Descending]' }}</span> }
+                    </th>
+
+                    <!-- ✅ Only show Actions column to admins -->
+                    @if (isAdmin) {
+                        <th>Actions</th>
+                    }
+                </tr>
+            </thead>
+
+            <tbody>
+                @for (ticket of paginatedTickets; track ticket.id) {
+                    <tr>
+                        <td>{{ ticket.id }}</td>
+                        <td>{{ ticket.title }}</td>
+                        <td>{{ getPriorityLabel(ticket.priority) }}</td>
+                        <td>{{ getStatusLabel(ticket.status) }}</td>
+
+                        <!-- ✅ Edit/Delete buttons: ADMIN only -->
+                        @if (isAdmin) {
+                            <td>
+                                <button class="editBtn" (click)="editTicket(ticket.id)">EDIT</button>
+                                <button class="deleteBtn" (click)="openDeleteDialog(ticket.id)">DELETE</button>
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+    @if (totalPages > 1) {
+        <div class="pagination">
+            <button (click)="previousPage()" [disabled]="currentPage === 1">Previous</button>
+            <span>Page {{ currentPage }} / {{ totalPages }}</span>
+            <button (click)="nextPage()" [disabled]="currentPage === totalPages">Next</button>
+        </div>
+    }
+
+</div>

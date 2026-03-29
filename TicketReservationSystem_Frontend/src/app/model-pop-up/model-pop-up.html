@@ -1,0 +1,11 @@
+<h2 class="modal-title">Confirm Delete</h2>
+
+<mat-dialog-content class="modal-content">
+  Are you sure you want to delete ticket
+  <strong> {{ data.ticketId }}</strong> ?
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="modal-actions">
+    <button mat-raised-button color="warn" (click)="yes()">Yes</button>
+    <button mat-button (click)="no()">No</button>  
+</mat-dialog-actions>
